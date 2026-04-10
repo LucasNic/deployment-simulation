@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+:root {
+  --deploy-blue: #3b82f6;
+  --deploy-green: #22c55e;
+  --deploy-canary: #f59e0b;
+  --deploy-red: #ef4444;
+  --lb: #8b5cf6;
+  --stable: #0078D4;
+  --canary-color: #F6821F;
+  --glass-bg: rgba(2, 6, 23, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #020617;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Grid Background ---------------------------------------- */
+.bg-grid-mesh {
+  background-color: #020617;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+}
+
+/* --- Depth Radial Gradients --------------------------------- */
+.depth-radials {
+  position: relative;
+}
+.depth-radials::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 15%, rgba(59, 130, 246, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 85% 85%, rgba(34, 197, 94, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Glass Panel -------------------------------------------- */
+.glass-panel {
+  background: rgba(2, 6, 23, 0.4);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.20);
+  border-left-color: rgba(255, 255, 255, 0.10);
+  border-radius: 1rem;
+}
+
+/* --- Custom range slider thumb ------------------------------ */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 0 0 16px rgba(34, 211, 238, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+/* --- Blue Bloom --------------------------------------------- */
+@keyframes blue-bloom {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5), 0 0 40px rgba(59, 130, 246, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8), 0 0 70px rgba(59, 130, 246, 0.45);
+  }
+}
+
+/* --- Green Bloom -------------------------------------------- */
+@keyframes green-bloom {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5), 0 0 40px rgba(34, 197, 94, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.8), 0 0 70px rgba(34, 197, 94, 0.45);
+  }
+}
+
+/* --- Canary Bloom ------------------------------------------- */
+@keyframes canary-bloom {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5), 0 0 40px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.8), 0 0 70px rgba(245, 158, 11, 0.45);
+  }
+}
+
+/* --- Danger Bloom ------------------------------------------- */
+@keyframes danger-bloom {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5), 0 0 60px rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.9), 0 0 100px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.glow-blue-pulse { animation: blue-bloom 2.5s ease-in-out infinite; }
+.glow-green-pulse { animation: green-bloom 2.5s ease-in-out infinite; }
+.glow-canary-pulse { animation: canary-bloom 2.5s ease-in-out infinite; }
+.glow-danger { animation: danger-bloom 1s ease-in-out infinite; }
+
+/* --- Deploy button pulse ------------------------------------ */
+@keyframes deploy-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+.deploy-btn-pulse {
+  animation: deploy-pulse 2s ease-in-out infinite;
+}
+
+/* --- Scrollbar ---------------------------------------------- */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Text glow utilities ------------------------------------ */
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 0 0 20px rgba(59, 130, 246, 0.4);
+}
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.8), 0 0 20px rgba(34, 197, 94, 0.4);
+}
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.6), 0 0 20px rgba(34, 211, 238, 0.3);
+}
+.text-glow-canary {
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.6), 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+/* --- Blink cursor ------------------------------------------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #22d3ee;
+}
+
+/* --- Progress bar blocks ------------------------------------ */
+@keyframes block-fill {
+  from { opacity: 0.1; }
+  to { opacity: 1; }
+}
+
+/* --- Sidebar section separator ------------------------------ */
+.sidebar-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  margin: 8px 0;
+}
